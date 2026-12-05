@@ -1,16 +1,14 @@
-   # Python
-   __pycache__/
-   *.py[cod]
-   *$py.class
-   
-   # Virtual environment
-   venv/
-   
-   # Jupyter Notebook
-   .ipynb_checkpoints
-   
-   # Data files
-   *.csv
-   
-   # macOS
-   .DS_Store
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+.ipynb_checkpoints/
+data/*
+!data/README.md
+.mcp.json
