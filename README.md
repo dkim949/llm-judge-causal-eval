@@ -36,7 +36,7 @@ Length-controlled AlpacaEval (Dubois et al., [arXiv:2404.04475](https://arxiv.or
 
 | Week | Work | Status |
 | --- | --- | --- |
-| 1 | Arena 5k subset, Bradley-Terry, style control, hypotheses | In progress |
+| 1 | Arena 5k subset, Bradley-Terry, style control, hypotheses | Done on the Arena sample |
 | 2 | Length-only and markdown-only rewrites of the same answer | Not started |
 | 3 | Judge harness on the mock backend; real APIs left unwired | Not started |
 | 4 | Interventional effects of those rewrites | Not started |
@@ -49,7 +49,15 @@ The mock judge and the unwired real backend land with the week-1 code so later w
 
 ## Week 1 result
 
-The fit command writes `docs/figures/style_coefficients.png`. The numbers from that run replace this paragraph. Until then, nothing here is an Arena estimate.
+On the Arena subset, length, headers, and bold still go with winning after model identity is held fixed. Lists do not. H2 predicted a positive list coefficient. The estimate is negative, and its interval covers zero. The side that wins is still the side with more lists on average. Lists move with length (correlation 0.56) and bold (0.65), so the partial coefficient is not the raw gap.
+
+![Style-controlled Bradley-Terry coefficients on the Arena subset](docs/figures/style_coefficients.png)
+
+Per 1 SD of the A−B difference, the log-odds coefficients are length 0.23 (95% Wald interval 0.08 to 0.37), headers 0.12 (0.01 to 0.22), lists −0.11 (−0.24 to 0.03), and bold 0.32 (0.14 to 0.50). The header interval just clears zero. H1 and H3 hold. H2 holds for headers and bold only.
+
+Strengths barely reorder (Spearman 0.98) and are not invariant. The largest pairwise gap changes by 0.49 log-odds, between `claude-3-5-sonnet-20241022` and `llama-4-maverick-03-26-experimental`. Sampling, the tie rate, and the covariate distributions are in the [data card](docs/data.md).
+
+These are observational associations. They are not the effect of rewriting an answer. That comparison is week 5.
 
 ## Limits
 
